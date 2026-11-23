@@ -33,7 +33,7 @@ spack:
     - tmux@3.6a %%gcc_all
     - gromacs@2026.3 %%gcc
     - subversion@1.14.5 %%gcc
-
+    
     override:
       packages:
         cray-mpich:
@@ -49,7 +49,7 @@ spack:
 
   - group: aocc-stack
     specs:
-      - petsc@3.26.0 %%aocc_all
+      - petsc@3.26.0 -fortran %%aocc_all
       - metis@5.1.0 %%aocc_all
       - parmetis@4.0.3 %%aocc_all
       - eigen@5.0.1 %%aocc_all

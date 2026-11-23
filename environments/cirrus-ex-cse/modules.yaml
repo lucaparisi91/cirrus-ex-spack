@@ -24,7 +24,7 @@
         - netcdf-fortran
 
         hash_length: 0
-        core_compilers:: [gcc] # Disable using compiler hierarchy
+        core_compilers:: [gcc@11] # Disable using compiler hierarchy
 
         hide_implicits: true
         all:
