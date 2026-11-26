@@ -21,4 +21,7 @@ class Nvtx(BuiltinNvtx):
     
     def setup_build_environment(self, env):
         super().setup_build_environment(env)
-        env.set("SETUPTOOLS_USE_DISTUTILS", "stdlib")
+
+        if self.spec.satisfies("+python") and self.spec["python"].version < Version("3.12"):
+        
+            env.set("SETUPTOOLS_USE_DISTUTILS", "stdlib")

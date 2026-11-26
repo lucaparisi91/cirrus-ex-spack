@@ -7,21 +7,22 @@ spack:
   include:
   - modules.yaml
   specs:
-  - group: general
-    specs:
-    - python@3.11.7
-  
+    
+
   - group: gcc-stack
     specs:
     - mpifileutils@0.12 %%gcc_all
+    - python@3.11.7 %%gcc_all
+    - hpctoolkit %%gcc_all
     - castep@26.11 %%gcc
     - quantum-espresso@7.4.1 ^cmake@4 %%gcc_all
     - openfoam-org@12 %%gcc
     - libxc@7.1.2 %%gcc
-    - py-torch@2.13.0  -cuda -rocm -valgrind ^openblas  %%gcc
+    - nco +doc %%gcc
+    - py-torch@2.13.0  -cuda -rocm -valgrind  +distributed +fbgemm +gloo +kineto +mpi +nnpack +numa +numpy +openmp +qnnpack +tensorpipe +mkldnn +xnnpack    %%gcc
     - python-venv %%gcc_all
     - wannier90@4.0.2 %%gcc_all
-    - lammps@20260704 +amoeba +asphere +bocs +body +bpm +brownian +cg-dna +cg-spica +class2 +colloid +colvars +compress +coreshell +dielectric +diffraction +dipole +dpd-basic +dpd-meso +dpd-react +dpd-smooth +drude +eff +electrode +extra-command +extra-compute +extra-dump +extra-fix +extra-molecule +extra-pair +fep +granular +interlayer +kspace +lepton +machdyn +manybody +mc +meam +mesont +misc +ml-iap +ml-pod +ml-snap +ml-uf3 +mofff +molecule +openmp +opt +orient +peri +phonon +plugin +qeq +reaction +reaxff +replica +rheo +rigid +shock +sph +spin +srd +tally +uef +voronoi +yaff %%gcc_all
+    - lammps@20260704 +mpi +amoeba +asphere +bocs +body +bpm +brownian +cg-dna +cg-spica +class2 +colloid +colvars +compress +coreshell +dielectric +diffraction +dipole +dpd-basic +dpd-meso +dpd-react +dpd-smooth +drude +eff +electrode +extra-command +extra-compute +extra-dump +extra-fix +extra-molecule +extra-pair +fep +granular +interlayer +kspace +lepton +machdyn +manybody +mc +meam +mesont +misc +ml-iap +ml-pod +ml-snap +ml-uf3 +mofff +molecule +openmp +opt +orient +peri +phonon +plugin +qeq +reaction +reaxff +replica +rheo +rigid +shock +sph +spin +srd +tally +uef +voronoi +yaff %%gcc_all
     - cmake@4.1.2 %%gcc_all
     - petsc@3.26.0 %%gcc_all
     - metis@5.1.0 %%gcc_all
@@ -33,6 +34,7 @@ spack:
     - tmux@3.6a %%gcc_all
     - gromacs@2026.3 %%gcc
     - subversion@1.14.5 %%gcc
+    - paraview +mpi %%gcc_all
     
     override:
       packages:
@@ -42,17 +44,17 @@ spack:
 
   - group: cce-stack
     specs:
-      - petsc@3.26.0 %%cce_all
-      - metis@5.1.0 %%cce_all
-      - parmetis@4.0.3 %%cce_all
-      - eigen@5.0.1 %%cce_all
+    - petsc@3.26.0 %%cce_all
+    - metis@5.1.0 %%cce_all
+    - parmetis@4.0.3 %%cce_all
+    - eigen@5.0.1 %%cce_all
 
   - group: aocc-stack
     specs:
-      - petsc@3.26.0 -fortran %%aocc_all
-      - metis@5.1.0 %%aocc_all
-      - parmetis@4.0.3 %%aocc_all
-      - eigen@5.0.1 %%aocc_all
+    - petsc@3.26.0 -fortran %%aocc_all
+    - metis@5.1.0 %%aocc_all
+    - parmetis@4.0.3 %%aocc_all
+    - eigen@5.0.1 %%aocc_all
 
   - group: intel-stack
     specs:
@@ -64,9 +66,8 @@ spack:
     - petsc@3.26.0 %%intel-oneapi-mkl %%intel_all
 
   concretizer:
-    unify: false
-    duplicates:
-      strategy: minimal
+    unify: when_possible
+    
 
     'splice:':
       automatic: true
@@ -74,8 +75,13 @@ spack:
     install_tree:
       root: $env/opt
       padding_length: 120
-  
+
   packages:
+    netcdf-c:
+      buildable: true
+    hdf5:
+      buildable: true
+
     castep:
       permissions:
         write: user

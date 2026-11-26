@@ -46,7 +46,7 @@ packages:
           - gcc-native/14.2
           - craype-x86-turin
           - craype-network-ofi
-          - libfabric/2.3.1
+          - libfabric/2.3.1          
       
       # - spec: gcc@=14.2.1
       #   extra_attributes:
@@ -69,6 +69,7 @@ packages:
           - craype-x86-turin
           - craype-network-ofi
           - libfabric/2.3.1
+          
         
   cce:
     externals:
@@ -104,28 +105,15 @@ packages:
           - libfabric/2.3.1
           - craype-x86-turin
           - craype-network-ofi
-
   netcdf-c:
     externals:
       - spec: netcdf-c@4.9.0.1+mpi %gcc@14.2
-        modules:
-          - cray-hdf5-parallel/1.14.3.5
-          - cray-netcdf-hdf5parallel/4.9.0.17
         prefix: /opt/cray/pe/netcdf-hdf5parallel/4.9.0.17/GNU/12.2/
       - spec: netcdf-c@4.9.0.1+mpi%cce
-        modules:
-          - cray-hdf5-parallel/1.14.3.5
-          - cray-netcdf-hdf5parallel/4.9.0.17
         prefix: /opt/cray/pe/netcdf-hdf5parallel/4.9.0.17/CRAYCLANG/18.0
       - spec: netcdf-c@4.9.0.1+mpi%aocc
-        modules:
-          - cray-hdf5-parallel/1.14.3.5
-          - cray-netcdf-hdf5parallel/4.9.0.17
         prefix: /opt/cray/pe/netcdf-hdf5parallel/4.9.0.17/AOCC/4.1/
       - spec: netcdf-c@4.9.0.1+mpi%intel-oneapi-compilers
-        modules:
-          - cray-hdf5-parallel/1.14.3.5
-          - cray-netcdf-hdf5parallel/4.9.0.17
         prefix: /opt/cray/pe/netcdf-hdf5parallel/4.9.0.17/INTEL/2023.2/
       
       
@@ -136,26 +124,14 @@ packages:
   netcdf-fortran:
     externals:
       - spec: netcdf-fortran@4.9.0.17 %gcc@14.2
-        modules:
-          - cray-hdf5-parallel/1.14.3.5
-          - cray-netcdf-hdf5parallel/4.9.0.17
         prefix: /opt/cray/pe/netcdf-hdf5parallel/4.9.0.17/GNU/12.2
       
       - spec: netcdf-fortran@4.9.0.17%cce
-        modules:
-          - cray-hdf5-parallel/1.14.3.5
-          - cray-netcdf-hdf5parallel/4.9.0.17
         prefix: /opt/cray/pe/netcdf-hdf5parallel/4.9.0.17/CRAYCLANG/18.0
       
       - spec: netcdf-fortran@4.9.0.17%aocc
-        modules:
-          - cray-hdf5-parallel/1.14.3.5
-          - cray-netcdf-hdf5parallel/4.9.0.17
         prefix: /opt/cray/pe/netcdf-hdf5parallel/4.9.0.17/AOCC/4.1/
       - spec: netcdf-fortran@4.9.0.17%intel-oneapi-compilers
-        modules:
-          - cray-hdf5-parallel/1.14.3.5
-          - cray-netcdf-hdf5parallel/4.9.0.17
         prefix: /opt/cray/pe/netcdf-hdf5parallel/4.9.0.17/INTEL/2023.2/
 
       
@@ -174,26 +150,14 @@ packages:
   netcdf-cxx4:
     externals:
       - spec: netcdf-cxx4@4.9.0.17 %gcc@14.2
-        modules:
-          - cray-hdf5-parallel/1.14.3.5
-          - cray-netcdf-hdf5parallel/4.9.0.17
         prefix: /opt/cray/pe/netcdf-hdf5parallel/4.9.0.17/GNU/12.2
       - spec: netcdf-cxx4@4.9.0.17%cce
-        modules:
-          - cray-hdf5-parallel/1.14.3.5
-          - cray-netcdf-hdf5parallel/4.9.0.17
         prefix: /opt/cray/pe/netcdf-hdf5parallel/4.9.0.17/CRAYCLANG/18.0
       
             
       - spec: netcdf-cxx4@4.9.0.17%aocc
-        modules:
-          - cray-hdf5-parallel/1.14.3.5
-          - cray-netcdf-hdf5parallel/4.9.0.17
         prefix: /opt/cray/pe/netcdf-hdf5parallel/4.9.0.17/AOCC/4.1/
       - spec: netcdf-cxx4@4.9.0.17%intel-oneapi-compilers
-        modules:
-          - cray-hdf5-parallel/1.14.3.5
-          - cray-netcdf-hdf5parallel/4.9.0.17
         prefix: /opt/cray/pe/netcdf-hdf5parallel/4.9.0.17/INTEL/2023.2/
       
     
@@ -203,25 +167,16 @@ packages:
   parallel-netcdf:
     externals:
       - spec: parallel-netcdf@1.12.3.1 %gcc@14.2
-        modules:
-          - cray-parallel-netcdf/1.12.3.17
         prefix: /opt/cray/pe/parallel-netcdf/1.12.3.17/GNU/12.2
       
       - spec: parallel-netcdf@1.12.3.17%cce
-        modules:
-          - cray-parallel-netcdf/1.12.3.17
-          - cray-netcdf-hdf5parallel/4.9.0.17
+        
         prefix: /opt/cray/pe/parallel-netcdf/1.12.3.17/CRAYCLANG/18.0
       
       - spec: parallel-netcdf@1.12.3.1%aocc
-        modules:
-          - cray-parallel-netcdf/1.12.3.17
         prefix: /opt/cray/pe/parallel-netcdf/1.12.3.17/AOCC/4.1/
       
       - spec: parallel-netcdf@1.12.3.17%intel-oneapi-compilers
-        modules:
-          - cray-parallel-netcdf/1.12.3.17
-          - cray-netcdf-hdf5parallel/4.9.0.17
         prefix: /opt/cray/pe/parallel-netcdf/1.12.3.17/INTEL/2023.2/
     
     buildable: False
@@ -233,36 +188,28 @@ packages:
 
     - spec: cray-mpich@8.1.32 +wrappers %cce
       prefix: /opt/cray/pe/mpich/8.1.32/ofi/CRAYCLANG/18.0
+      
     
     - spec: cray-mpich@8.1.32 +wrappers %intel-oneapi-compilers
       prefix: /opt/cray/pe/mpich/8.1.32/ofi/INTEL/2022.1/
-
+      
     - spec: cray-mpich@8.1.32 +wrappers %aocc
       prefix: /opt/cray/pe/mpich/8.1.32/ofi/AOCC/4.1/
-    
-    
+      
     buildable: false
     
 
   hdf5:
     externals:
       - spec: hdf5@1.14.3.5+mpi %gcc@14.2
-        modules:
-          - cray-hdf5-parallel/1.14.3.5
         prefix: /opt/cray/pe/hdf5-parallel/1.14.3.5/GNU/12.2
 
       - spec: hdf5@1.14.3.5+mpi%cce
-        modules:
-          - cray-hdf5-parallel/1.14.3.5
         prefix: /opt/cray/pe/hdf5-parallel/1.14.3.5/CRAYCLANG/18.0     
       - spec: hdf5@1.14.3.5+mpi%intel-oneapi-compilers
-        modules:
-          - cray-hdf5-parallel/1.14.3.5
         prefix: /opt/cray/pe/hdf5-parallel/1.14.3.5/INTEL/2023.2/
       
       - spec: hdf5@1.14.3.5+mpi%aocc
-        modules:
-          - cray-hdf5-parallel/1.14.3.5
         prefix: /opt/cray/pe/hdf5-parallel/1.14.3.5/AOCC/4.1/
         
     buildable: False
@@ -276,8 +223,6 @@ packages:
   libfabric:
     externals:
     - spec: libfabric@2.3.1
-      modules:
-      - libfabric/2.3.1
       prefix: /opt/cray/libfabric/2.3.1
     buildable: false
   

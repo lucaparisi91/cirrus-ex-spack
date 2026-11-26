@@ -5,7 +5,7 @@
 
       use_view: false
       roots:
-        lmod: $env/modules
+        lmod: /epccfs/z19/z19/shared/lparisi/cirrus-ex-lmod/dev/apps/cse_env/0.3
       lmod:
         projections:
           all: '{name}/{version}'
@@ -36,10 +36,13 @@
           - castep%gcc
           - gromacs%gcc
           - openfoam-org%gcc
+          - lammps
           - openfoam
           - py-torch %gcc
           - py-pyyaml 
+          - python-venv
           - py-jinja2
+          - py-setuptools
           - py-markupsafe
           - cp2k
           - perl
@@ -47,6 +50,25 @@
           - tmux
           - quantum-espresso ^cmake@4 %gcc_all
           - subversion %gcc
+          - py-filelock
+          - py-networkx
+          - py-tqdm
+          - py-pybind11
+          - py-six
+          - py-simpy
+          - py-requests
+          - py-fsspec
+          - py-charset-normalizer
+          - py-sympy
+          - py-packaging
+          - py-urllib3
+          - py-mpmath
+          - py-numpy
+          - py-idna
+          - py-certifi
+          - py-typing-extensions
+          - py-astunparse
+          - py-wheel
 
 
         'hierarchy:':
