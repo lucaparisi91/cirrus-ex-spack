@@ -11,9 +11,10 @@ spack:
 
   - group: gcc-stack
     specs:
+    
     - mpifileutils@0.12 %%gcc_all
     - python@3.11.7 %%gcc_all
-    - hpctoolkit %%gcc_all
+    - hpctoolkit +python +viewer ^intel-tbb@2022.3.0 %%gcc_all
     - castep@26.11 %%gcc
     - quantum-espresso@7.4.1 ^cmake@4 %%gcc_all
     - openfoam-org@12 %%gcc
@@ -23,13 +24,13 @@ spack:
     - python-venv %%gcc_all
     - wannier90@4.0.2 %%gcc_all
     - lammps@20260704 +mpi +amoeba +asphere +bocs +body +bpm +brownian +cg-dna +cg-spica +class2 +colloid +colvars +compress +coreshell +dielectric +diffraction +dipole +dpd-basic +dpd-meso +dpd-react +dpd-smooth +drude +eff +electrode +extra-command +extra-compute +extra-dump +extra-fix +extra-molecule +extra-pair +fep +granular +interlayer +kspace +lepton +machdyn +manybody +mc +meam +mesont +misc +ml-iap +ml-pod +ml-snap +ml-uf3 +mofff +molecule +openmp +opt +orient +peri +phonon +plugin +qeq +reaction +reaxff +replica +rheo +rigid +shock +sph +spin +srd +tally +uef +voronoi +yaff %%gcc_all
-    - cmake@4.1.2 %%gcc_all
+    - cmake@4.4.4 %%gcc_all
     - petsc@3.26.0 %%gcc_all
     - metis@5.1.0 %%gcc_all
     - parmetis@4.0.3 %%gcc_all
     - eigen@5.0.1 %%gcc_all
     - likwid@5.5.2 %%gcc_all
-    - cp2k@2025.2 +mpi +enable_regtests ^openblas ^amdscalapack %%gcc_all
+    - cp2k@2025.2 +mpi +enable_regtests ^openblas ^amdscalapack ^libxc@7.0.0 %%gcc_all 
     - openfoam@2412 -cgal %%gcc_all
     - tmux@3.6a %%gcc_all
     - gromacs@2026.3 %%gcc

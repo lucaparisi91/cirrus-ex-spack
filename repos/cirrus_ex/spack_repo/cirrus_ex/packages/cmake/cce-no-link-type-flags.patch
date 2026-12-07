@@ -1,0 +1,21 @@
+--- a/Modules/Platform/Linux.cmake	2026-12-04 09:48:56.360125928 +0000
++++ b/Modules/Platform/Linux.cmake	2026-12-04 09:49:06.353248452 +0000
+@@ -14,9 +14,16 @@
+ # building a shared library, shared module, or executable that links
+ # to other libraries to select whether to use the static or shared
+ # versions of the libraries.
++#
++# CCE's compiler driver appends its implicit runtime libraries
++# (-lm, -lc, libunwind.so) after the end of the user's link line.
++# CMake >= 3.30 link-type switching can end a link line in
++# -Wl,-Bstatic, which makes lld try to statically link those
++# driver-appended libraries and fail.  Leave the flags empty so no
++# -Bstatic/-Bdynamic transitions are emitted (pre-3.30 behaviour).
+ foreach(type SHARED_LIBRARY SHARED_MODULE EXE)
+-  set(CMAKE_${type}_LINK_STATIC_C_FLAGS "-Wl,-Bstatic")
+-  set(CMAKE_${type}_LINK_DYNAMIC_C_FLAGS "-Wl,-Bdynamic")
++  set(CMAKE_${type}_LINK_STATIC_C_FLAGS "")
++  set(CMAKE_${type}_LINK_DYNAMIC_C_FLAGS "")
+ endforeach()
+ 
+ 

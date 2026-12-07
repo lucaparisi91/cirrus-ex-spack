@@ -32,6 +32,7 @@
         
         core_specs:
           - python
+          - hpctoolkit
           - py-protobuf
           - castep%gcc
           - gromacs%gcc
