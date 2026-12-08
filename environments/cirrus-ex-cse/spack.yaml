@@ -30,8 +30,13 @@ spack:
     - parmetis@4.0.3 %%gcc_all
     - eigen@5.0.1 %%gcc_all
     - likwid@5.5.2 %%gcc_all
+<<<<<<< HEAD
     - cp2k@2025.2 +mpi +enable_regtests ^openblas ^amdscalapack ^libxc@7.0.0 %%gcc_all 
     - openfoam@2412 -cgal %%gcc_all
+=======
+    - cp2k@2026.2 +mpi +enable_regtests ^openblas ^amdscalapack %%gcc_all
+    - openfoam@2606 %%gcc_all
+>>>>>>> c834ceb (Added openblas fix)
     - tmux@3.6a %%gcc_all
     - gromacs@2026.3 %%gcc
     - subversion@1.14.5 %%gcc
@@ -45,10 +50,23 @@ spack:
 
   - group: cce-stack
     specs:
+<<<<<<< HEAD
     - petsc@3.26.0 %%cce_all
     - metis@5.1.0 %%cce_all
     - parmetis@4.0.3 %%cce_all
     - eigen@5.0.1 %%cce_all
+=======
+      - petsc@3.26.0 %%cce_all
+      - metis@5.1.0 %%cce_all
+      - parmetis@4.0.3 %%cce_all
+      - eigen@5.0.1 %%cce_all
+    override:
+        packages:
+          cray-mpich:
+            require:
+            - '%cce@19'
+
+>>>>>>> c834ceb (Added openblas fix)
 
   - group: aocc-stack
     specs:
@@ -68,7 +86,12 @@ spack:
 
   concretizer:
     unify: when_possible
+<<<<<<< HEAD
     
+=======
+    duplicates:
+      strategy: minimal
+>>>>>>> c834ceb (Added openblas fix)
 
     'splice:':
       automatic: true

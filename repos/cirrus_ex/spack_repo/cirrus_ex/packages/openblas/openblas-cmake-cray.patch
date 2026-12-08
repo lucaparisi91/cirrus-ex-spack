@@ -1,0 +1,12 @@
+diff --git a/f_check.cmake b/f_check.cmake
+index 3f71380..ff82f6a 100644
+--- a/f_check_orig.cmake
++++ b/f_check.cmake
+@@ -67,6 +67,6 @@ else ()
+ endif()
+ 
+ if (CMAKE_Fortran_COMPILER)
+-get_filename_component(F_COMPILER ${CMAKE_Fortran_COMPILER} NAME_WE)
++set(F_COMPILER CRAY)
+ string(TOUPPER ${F_COMPILER} F_COMPILER)
+ endif()

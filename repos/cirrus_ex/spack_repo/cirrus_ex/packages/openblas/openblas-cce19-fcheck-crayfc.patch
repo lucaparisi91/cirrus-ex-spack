@@ -1,0 +1,39 @@
+--- a/f_check.pl
++++ b/f_check.pl
+@@ -201,7 +201,12 @@
+ 	    $openmp = "-mp";
+ 	}
+ 
+-	if ($compiler =~ /ftn/) {
++	if ($compiler =~ /crayftn/) {
++	    $vendor = CRAY;
++	    $bu       = "_";
++	    $openmp = "-fopenmp";
++	}
++	elsif ($compiler =~ /ftn/) {
+ 	    $vendor = PGI;
+ 	    $bu       = "_";
+ 	    $openmp = "-openmp";
+--- a/Makefile.system
++++ b/Makefile.system
+@@ -1444,15 +1444,17 @@
+ endif
+ 
+ ifeq ($(F_COMPILER), CRAY)
+-CCOMMON_OPT += -DF_INTERFACE_INTEL
++CCOMMON_OPT += -DF_INTERFACE_CRAYFC
+ FCOMMON_OPT += -hnopattern
+ ifdef INTERFACE64
+ ifneq ($(INTERFACE64), 0)
+ FCOMMON_OPT += -s integer64
+ endif
+ endif
+-ifneq ($(USE_OPENMP), 1)
+-FCOMMON_OPT += -O noomp
++ifeq ($(USE_OPENMP), 1)
++FCOMMON_OPT += -fopenmp
++else
++FCOMMON_OPT += -fno-openmp
+ endif
+ endif
+ 
