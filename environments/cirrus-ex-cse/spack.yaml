@@ -11,13 +11,14 @@ spack:
 
   - group: gcc-stack
     specs:
-    
+        
     - mpifileutils@0.12 %%gcc_all
     - python@3.11.7 %%gcc_all
     - hpctoolkit +python +viewer ^intel-tbb@2022.3.0 %%gcc_all
+    - hpcviewer
     - castep@26.11 %%gcc
     - quantum-espresso@7.4.1 ^cmake@4 %%gcc_all
-    - openfoam-org@12 %%gcc
+    - openfoam-org@14 %%gcc
     - libxc@7.1.2 %%gcc
     - nco +doc %%gcc
     - py-torch@2.13.0  -cuda -rocm -valgrind  +distributed +fbgemm +gloo +kineto +mpi +nnpack +numa +numpy +openmp +qnnpack +tensorpipe +mkldnn +xnnpack    %%gcc
@@ -30,43 +31,21 @@ spack:
     - parmetis@4.0.3 %%gcc_all
     - eigen@5.0.1 %%gcc_all
     - likwid@5.5.2 %%gcc_all
-<<<<<<< HEAD
-    - cp2k@2025.2 +mpi +enable_regtests ^openblas ^amdscalapack ^libxc@7.0.0 %%gcc_all 
-    - openfoam@2412 -cgal %%gcc_all
-=======
     - cp2k@2026.2 +mpi +enable_regtests ^openblas ^amdscalapack %%gcc_all
     - openfoam@2606 %%gcc_all
->>>>>>> c834ceb (Added openblas fix)
     - tmux@3.6a %%gcc_all
     - gromacs@2026.3 %%gcc
     - subversion@1.14.5 %%gcc
-    - paraview +mpi %%gcc_all
-    
-    override:
-      packages:
-        cray-mpich:
-          require:
-          - '%gcc@14.2'
+    - paraview@6.2.0 +mpi %%gcc_all
+    - py-mpi4py %%python@3.12.15
 
   - group: cce-stack
     specs:
-<<<<<<< HEAD
-    - petsc@3.26.0 %%cce_all
-    - metis@5.1.0 %%cce_all
-    - parmetis@4.0.3 %%cce_all
-    - eigen@5.0.1 %%cce_all
-=======
-      - petsc@3.26.0 %%cce_all
+      - petsc@3.26.0  %%cce_all ^cray-libsci
       - metis@5.1.0 %%cce_all
       - parmetis@4.0.3 %%cce_all
       - eigen@5.0.1 %%cce_all
-    override:
-        packages:
-          cray-mpich:
-            require:
-            - '%cce@19'
 
->>>>>>> c834ceb (Added openblas fix)
 
   - group: aocc-stack
     specs:
@@ -86,12 +65,7 @@ spack:
 
   concretizer:
     unify: when_possible
-<<<<<<< HEAD
     
-=======
-    duplicates:
-      strategy: minimal
->>>>>>> c834ceb (Added openblas fix)
 
     'splice:':
       automatic: true
@@ -105,7 +79,7 @@ spack:
       buildable: true
     hdf5:
       buildable: true
-
+      
     castep:
       permissions:
         write: user
