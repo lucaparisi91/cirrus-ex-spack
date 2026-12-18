@@ -79,30 +79,75 @@ packages:
     externals:
       - spec: netcdf-c@4.9.0.1+mpi %gcc@14.2
         prefix: /opt/cray/pe/netcdf-hdf5parallel/4.9.0.17/GNU/12.2/
+        extra_attributes:
+          environment:
+            prepend_path:
+              LD_LIBRARY_PATH: /opt/cray/libfabric/2.3.1/lib64/
+              LIBRARY_PATH: /opt/cray/libfabric/2.3.1/lib64/
+
+
+
       - spec: netcdf-c@4.9.0.1+mpi %cce@=19.0.0
         prefix: /opt/cray/pe/netcdf-hdf5parallel/4.9.0.17/CRAYCLANG/18.0
+        extra_attributes:
+          environment:
+            prepend_path:
+              LD_LIBRARY_PATH: /opt/cray/libfabric/2.3.1/lib64/
+              LIBRARY_PATH: /opt/cray/libfabric/2.3.1/lib64/
+
       - spec: netcdf-c@4.9.0.1+mpi%aocc
         prefix: /opt/cray/pe/netcdf-hdf5parallel/4.9.0.17/AOCC/4.1/
+        extra_attributes:
+          environment:
+            prepend_path:
+              LD_LIBRARY_PATH: /opt/cray/libfabric/2.3.1/lib64/
+              LIBRARY_PATH: /opt/cray/libfabric/2.3.1/lib64/
+
       - spec: netcdf-c@4.9.0.1+mpi %intel-oneapi-compilers@=2025.0.4
         prefix: /opt/cray/pe/netcdf-hdf5parallel/4.9.0.17/INTEL/2023.2/
-      
-      
-      
-    
+        extra_attributes:
+          environment:
+            prepend_path:
+              LD_LIBRARY_PATH: /opt/cray/libfabric/2.3.1/lib64/
+              LIBRARY_PATH: /opt/cray/libfabric/2.3.1/lib64/
+        
     buildable: False
 
   netcdf-fortran:
     externals:
       - spec: netcdf-fortran@4.9.0.17 %gcc@14.2
         prefix: /opt/cray/pe/netcdf-hdf5parallel/4.9.0.17/GNU/12.2
+        extra_attributes:
+          environment:
+            prepend_path:
+              LD_LIBRARY_PATH: /opt/cray/libfabric/2.3.1/lib64/
+              LIBRARY_PATH: /opt/cray/libfabric/2.3.1/lib64/
+        
       
       - spec: netcdf-fortran@4.9.0.17%cce
         prefix: /opt/cray/pe/netcdf-hdf5parallel/4.9.0.17/CRAYCLANG/18.0
-      
+        extra_attributes:
+          environment:
+            prepend_path:
+              LD_LIBRARY_PATH: /opt/cray/libfabric/2.3.1/lib64/
+              LIBRARY_PATH: /opt/cray/libfabric/2.3.1/lib64/
+        
       - spec: netcdf-fortran@4.9.0.17%aocc
         prefix: /opt/cray/pe/netcdf-hdf5parallel/4.9.0.17/AOCC/4.1/
+        extra_attributes:
+          environment:
+            prepend_path:
+              LD_LIBRARY_PATH: /opt/cray/libfabric/2.3.1/lib64/
+              LIBRARY_PATH: /opt/cray/libfabric/2.3.1/lib64/
+        
       - spec: netcdf-fortran@4.9.0.17%intel-oneapi-compilers
         prefix: /opt/cray/pe/netcdf-hdf5parallel/4.9.0.17/INTEL/2023.2/
+        extra_attributes:
+          environment:
+            prepend_path:
+              LD_LIBRARY_PATH: /opt/cray/libfabric/2.3.1/lib64/
+              LIBRARY_PATH: /opt/cray/libfabric/2.3.1/lib64/
+        
 
       
     buildable: False
@@ -168,6 +213,7 @@ packages:
         environment:
           prepend_path:
             LD_LIBRARY_PATH: /opt/cray/libfabric/2.3.1/lib64/
+            LIBRARY_PATH: /opt/cray/libfabric/2.3.1/lib64/
         
         extra_rpaths:
             - /opt/cray/libfabric/2.3.1/lib64/
@@ -178,6 +224,7 @@ packages:
         environment:
           prepend_path:
             LD_LIBRARY_PATH: /opt/cray/libfabric/2.3.1/lib64/
+            LIBRARY_PATH: /opt/cray/libfabric/2.3.1/lib64/
         
         extra_rpaths:
             - /opt/cray/libfabric/2.3.1/lib64/
@@ -190,6 +237,7 @@ packages:
         environment:
           prepend_path:
             LD_LIBRARY_PATH: /opt/cray/libfabric/2.3.1/lib64/
+            LIBRARY_PATH: /opt/cray/libfabric/2.3.1/lib64/
         
         extra_rpaths:
             - /opt/cray/libfabric/2.3.1/lib64/
@@ -203,14 +251,37 @@ packages:
     externals:
       - spec: hdf5@1.14.3.5+mpi %gcc@14.2
         prefix: /opt/cray/pe/hdf5-parallel/1.14.3.5/GNU/12.2
-
+        extra_attributes:
+          environment:
+            prepend_path:
+              LD_LIBRARY_PATH: /opt/cray/libfabric/2.3.1/lib64/
+              LIBRARY_PATH: /opt/cray/libfabric/2.3.1/lib64/
+        
+        
       - spec: hdf5@1.14.3.5+mpi%cce
         prefix: /opt/cray/pe/hdf5-parallel/1.14.3.5/CRAYCLANG/18.0     
+        extra_attributes:
+          environment:
+            prepend_path:
+              LD_LIBRARY_PATH: /opt/cray/libfabric/2.3.1/lib64/
+              LIBRARY_PATH: /opt/cray/libfabric/2.3.1/lib64/
+        
       - spec: hdf5@1.14.3.5+mpi%intel-oneapi-compilers
         prefix: /opt/cray/pe/hdf5-parallel/1.14.3.5/INTEL/2023.2/
-      
+        extra_attributes:
+          environment:
+            prepend_path:
+              LD_LIBRARY_PATH: /opt/cray/libfabric/2.3.1/lib64/
+              LIBRARY_PATH: /opt/cray/libfabric/2.3.1/lib64/
+        
       - spec: hdf5@1.14.3.5+mpi%aocc
         prefix: /opt/cray/pe/hdf5-parallel/1.14.3.5/AOCC/4.1/
+        extra_attributes:
+          environment:
+            prepend_path:
+              LD_LIBRARY_PATH: /opt/cray/libfabric/2.3.1/lib64/
+              LIBRARY_PATH: /opt/cray/libfabric/2.3.1/lib64/
+        
         
     buildable: False
 
